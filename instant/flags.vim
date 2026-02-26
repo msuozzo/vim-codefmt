@@ -248,6 +248,10 @@ call s:plugin.Flag('fish_indent_executable', 'fish_indent')
 call s:plugin.Flag('nixpkgs_fmt_executable', 'nixpkgs-fmt')
 
 ""
+" The path to the oxfmt executable.
+call s:plugin.Flag('oxfmt_executable', 'oxfmt')
+
+""
 " The path to the luaformatterfiveone executable.
 call s:plugin.Flag('luaformatterfiveone_executable', 'luaformatterfiveone')
 

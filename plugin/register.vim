@@ -37,6 +37,7 @@
 "   * haskell: ormolu
 "   * java: google-java-format
 "   * javascript, json, html, css: js-beautify
+"   * javascript, typescript, html, css, markdown, json, yaml: oxfmt
 "   * javascript, html, css, markdown: prettier
 "   * json, jsonnet: jsonnetfmt
 "   * julia: JuliaFormatter
@@ -74,6 +75,7 @@ call s:registry.AddExtension(codefmt#gofmt#GetFormatter())
 call s:registry.AddExtension(codefmt#googlejava#GetFormatter())
 call s:registry.AddExtension(codefmt#jsonnetfmt#GetFormatter())
 call s:registry.AddExtension(codefmt#jsbeautify#GetFormatter())
+call s:registry.AddExtension(codefmt#oxfmt#GetFormatter())
 call s:registry.AddExtension(codefmt#prettier#GetFormatter())
 call s:registry.AddExtension(codefmt#juliaformatter#GetFormatter())
 call s:registry.AddExtension(codefmt#ktfmt#GetFormatter())

@@ -1,0 +1,85 @@
+The oxfmt formatter knows how to format JavaScript, TypeScript, and other web
+languages. If you aren't familiar with basic codefmt usage yet, see main.vroom
+first.
+
+We'll set up codefmt and configure the vroom environment, then jump into some
+examples.
+
+  :source $VROOMDIR/setupvroom.vim
+
+  :let g:repeat_calls = []
+  :function FakeRepeat(...)<CR>
+  |  call add(g:repeat_calls, a:000)<CR>
+  :endfunction
+  :call maktaba#test#Override('repeat#set', 'FakeRepeat')
+
+  :call codefmt#SetWhetherToPerformIsAvailableChecksForTesting(0)
+
+
+The oxfmt formatter expects the oxfmt executable to be installed on your
+system.
+
+  % function HelloWorld(){if(!greeting){return null};}
+  :FormatCode oxfmt
+  ! oxfmt .*
+  $ function HelloWorld() {
+  $   if (!greeting) {
+  $     return null;
+  $   }
+  $ }
+
+The name or path of the oxfmt executable can be configured via the
+oxfmt_executable flag if the default of "oxfmt" doesn't work.
+
+  :Glaive codefmt oxfmt_executable='myoxfmt'
+  :FormatCode oxfmt
+  ! myoxfmt .*
+  $ function HelloWorld() {
+  $   if (!greeting) {
+  $     return null;
+  $   }
+  $ }
+  :Glaive codefmt oxfmt_executable='oxfmt'
+
+
+You can format any buffer with oxfmt specifying the formatter explicitly.
+
+  @clear
+  % function HelloWorld(){if(!greeting){return null};}
+
+  :FormatCode oxfmt
+  ! oxfmt .*2>.*
+  $ function HelloWorld() {
+  $   if (!greeting) {
+  $     return null;
+  $   }
+  $ }
+  function HelloWorld() {
+    if (!greeting) {
+      return null;
+    }
+  }
+  @end
+
+It uses --stdin-filepath to detect the parser when the buffer has a filename.
+
+  @clear
+  % f();
+
+  :silent file /foo/foo.ts
+  :set filetype=typescript
+  :FormatCode oxfmt
+  ! oxfmt --stdin-filepath /foo/foo.ts.*2>.*
+  $ f();
+
+  :silent file /foo/foo.css
+  :set filetype=css
+  :FormatCode oxfmt
+  ! oxfmt --stdin-filepath /foo/foo.css.*2>.*
+  $ f();
+
+  :silent file /foo/foo.vue
+  :set filetype=vue
+  :FormatCode oxfmt
+  ! oxfmt --stdin-filepath /foo/foo.vue.*2>.*
+  $ f();
